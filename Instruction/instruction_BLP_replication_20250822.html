@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+  <head>
+    <title>レプリケーション課題: BLP(1995) 入門</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="講師: 遠山祐太 (早稲田大学)" />
+    <script src="instruction_BLP_replication_20250822_files/header-attrs-2.26/header-attrs.js"></script>
+    <link rel="stylesheet" href="xaringan-themer.css" type="text/css" />
+  </head>
+  <body>
+    <textarea id="source">
+class: center, middle, inverse, title-slide
+
+.title[
+# レプリケーション課題: BLP(1995) 入門
+]
+.subtitle[
+## 2025年度応用社会科学RAブートキャンプ
+]
+.author[
+### 講師: 遠山祐太 (早稲田大学)
+]
+.date[
+### 最終更新: 2025-08-22 11:27:58.531296
+]
+
+---
+
+class: title-slide-section, center, middle
+name: logistics
+# イントロダクション
+
+
+---
+## 自己紹介
+
+- 遠山祐太 （とおやま ゆうた）
+  - ホームページ: https://yutatoyama.github.io/　
+
+
+- 経歴：
+  - 仙台市生まれ、仙台一高卒
+  - 京大経済→東大院修士（公共政策→経済学）→Ph.D留学
+  - 米国ノースウェスタン大学で Ph.D. in Economics 取得
+  - 帰国後、2018年9月より早稲田大学政治経済学部准教授
+  
+
+- 研究・教育：実証産業組織論、エネルギー・環境経済学
+
+
+- 外部のお仕事：
+  - 民間: UTEcon アカデミックアドバイザー、サイバーエージェント 技術アドバイザー
+  - **【重要】今日お話する実例は公開情報のみに基づくものです。**
+
+---
+## レプリケーション課題
+
+- 課題:  **Berry, Levinsohn, and Pakes (1995)** (以下略してBLP) に挑戦。
+
+
+- BLP: 実証IOの**構造推定アプローチ**における代表的手法
+  - 差別化財市場における消費者需要モデル+供給側の価格付けモデルの推定
+  - IO以外の研究分野でも幅広い応用
+  - 政策・ビジネスなど実務での活用
+
+
+- BLPのオリジナルの自動車市場のデータを利用し、分析の一部(+独自課題)に挑戦する。
+
+---
+## 今日の流れ
+
+1. 構造推定アプローチの概観
+
+2. BLP(1995) の極々簡単な解説
+
+3. レプリケーション課題の解説
+
+4. 課題に取り組むにあたっての留意点・アドバイス
+
+---
+class: title-slide-section, center, middle
+name: logistics
+# 構造推定アプローチとは？
+
+
+---
+## 構造推定(Structural Estimation)とは？
+
+- 構造推定: 経済主体の意思決定モデルを活用した実証分析のアプローチ
+
+
+- 手順
+  - Step 1: 分析したい経済現象に関する経済モデルを構築する。
+  - Step 2: 経済モデル内のパラメタを、データを用いて推定する。
+  - Step 3: 推定したモデルを用いて、**反実仮想 (counterfactual)**シミュレーションを行う。
+
+  
+---
+## 構造推定の例：価格付け
+
+- 問：企業が自社製品の価格付けを検討している。どうすればよいか？
+
+- Step 1：以下の利潤最大化問題を考えよう。
+`$$\max_{p} \ (p-mc) D(p)$$`
+  - `\(p\)`：価格、 `\(mc\)`: 限界費用(＝単位費用), `\(D(p)\)`: 需要関数
+  
+  
+
+- Step 2: 需要関数 `\(D(p)\)` と 限界費用 `\(mc\)` を知りたい。
+  - 線形な需要関数を考えて、(操作変数法などで)推定する
+$$ Q_t = \alpha_0 + \alpha_1 \cdot P_t + \beta \cdot income_t + \epsilon_t $$
+  -  限界費用は(1) 企業の内部情報、(2) 計量経済学的に推定する 
+  
+  
+- Step 3: 利潤を最大にするような価格を探す！（数値計算）
+
+---
+## 価格付け分析の実例
+
+- 例１：Ziprecruiter.com の価格付け実験 (Dube and Misra 2022 JPE)
+  - 米国のオンライン求人サイトが、求人企業の月会費の改定を検討。シカゴ大学の研究者と共同して需要測定のためのA/Bテストを実行。
+  - 結果:価格の最適化により収入を約６０％改善。その後９９ドルから２４９ドルへ改定。
+  - 解説は[こちら](https://yutatoyama.github.io/files/lecture_Tachikawa_20221027_public.pdf)を参照。
+  
+  
+- 例２：[バッファローのnasne](https://www.buffalo.jp/contents/topics/special/nasne-pricing-int/)の価格付け
+  - ネットワークレコーダーの価格の検討。UTEconが販売予測モデルの構築に携わる。
+  - 販売価格29800円が「スイートスポット」にはまり、売れ行きは好調だった。
+  
+  
+- 例3：[価格決定に関する共同実験](https://www.cyberagent.co.jp/news/detail/id=30366)
+  - サイバーエージェントAI事業本部とメーカー・小売企業との共同実験
+  - 通常価格から約15％値上げをすることで、売上が約12％向上する見込みがある商品を発見
+  
+---
+## 構造推定の例：企業合併分析
+
+- 問：自動車市場において、日産とホンダが合併を検討している。この合併を許すべきか？
+
+
+
+- 論点：
+  - (-) 寡占化の進行。競争がなくなって、価格が上がるかも。
+  - (+) 新企業の効率化。規模の経済、ノウハウの共有など。
+    
+
+- 重要性：大型の企業合併は公正取引委員会により事前審査が求められる。
+
+---
+## 合併シミュレーション
+
+- 構造推定による分析ステップ：
+  1. 企業間の競争モデルを構築する（例：ベルトラン競争）
+  2. モデルの要素（需要関数・費用関数）をデータから推定する。
+  3. 仮に合併が起きた場合にどのような価格付けになるかをシミュレーションする。
+  
+  
+- **合併シミュレーション**と呼ばれ、独禁法実務においても活用されている。
+  - 例：[公取委「平成２８年度における主要な企業結合事例」](https://www.jftc.go.jp/dk/kiketsu/jirei/28nendo_files/170614.pdf) の「出光興産㈱による昭和シェル石油㈱の株式取得及びＪＸホールディングス㈱による
+東燃ゼネラル石油㈱の株式取得 」
+
+
+- 学術研究の事例は[こちら](https://sites.google.com/view/keisemi-ebiz/%E7%AC%AC4%E5%9B%9E?authuser=0)の補足資料
+  - [Fan (2013)](https://www.aeaweb.org/articles?id=10.1257/aer.103.5.1598) 
+  - [Wollmann (2018)](https://www.aeaweb.org/articles?id=10.1257/aer.20160863) 
+
+
+---
+## 構造推定の強み・弱み
+
+- 強み：経済モデルを用いたシミュレーションができる。
+  - 例：ある政策の代わりに別の政策が行われたらどうなっていたか？
+  - 例：意思決定におけるあるメカニズム・チャネルを捨象した場合、どうなるか？
+  - 因果効果・政策効果の推定の一手段
+  - 経済的に関心があるアウトカム（特に経済厚生）を見ることができる。
+
+
+- 弱み：経済モデルに強く依拠している。
+  - 仮定が強い。
+  - 分析が複雑になることが多い（プログラミングなど）
+
+
+- 去年のトピックレクチャー資料にて、構造推定・誘導形アプローチの比較について議論。
+
+---
+class: title-slide-section, center, middle
+name: logistics
+# BLP(1995) について
+
+---
+## BLP (1995) の概要
+
+- 論文: Berry, Steven., Levinsohn, James., &amp; Pakes, Ariel. (1995). Automobile prices in market equilibrium. *Econometrica*, 63(4), 841–890. https://doi.org/10.2307/2171802
+
+
+- 差別化財市場における需要・供給モデル
+  - 需要サイド: 離散選択モデル
+  - 供給サイド: 企業が、自社が製造する製品の価格を決定する多数財ベルトラン競争
+
+
+- 市場かつ製品レベルの集計データを用いたモデルの推定手法
+  - 需要サイドパラメタ: 離散選択モデルの効用関数
+  - 供給サイドパラメタ: 製品の限界費用
+
+
+- 推定したモデルを用いたシミュレーション分析
+  - 姉妹作のBLP(1999,AER)では日本車の輸出自主規制を分析
+  - その他例:企業同士が合併したら価格がどうなるか?
+  - その他例:税金(関税)・補助金を課したら価格・社会厚生がどうなるか? 
+
+
+---
+## BLP (1995) がどのようにすごいか?
+
+- 引用件数: Google Scholarで8175件 (2025年8月21日PM2時現在)
+
+
+- 実証IOで一番最初に学ぶ構造推定手法
+
+
+- IO以外でも幅広く使われている: 貿易、労働、環境、ポリエコ、開発、などなど。
+
+
+- 実務でも用いられる: 独禁法当局、エコノミックコンサルティング、などなど
+
+
+---
+## 今回の課題: Berry logitによる需要推定
+
+- 需要サイド: 多項ロジットモデルの集計データによる推定
+  - Berry (1994, RAND) に基づく。以下、**Berry logit**と呼ぶ。
+  - 詳細は[こちら](https://yutatoyama.github.io/Applied_Econometrics_JPN/09_Berry_Logit/09_01_Berry_Logit.pdf)。以下の内容はここからの抜粋。
+  - BLP (1995) のフルモデルは消費者の異質性を加味したランダム係数ロジットモデル
+  
+  
+- 供給サイド:時間がある場合のみ、価格付けFOCを用いた限界費用推定に挑戦してもらう。
+  - 詳細は後述
+  
+  
+---
+## 離散選択モデルによる需要モデリング
+
+
+- 消費者需要モデルは応用ミクロ経済学(特に産業組織)における基本ツール
+  - プライシング：価格差別、動学プライシング
+  - 企業合併分析・費用転嫁分析 (Pass-through)
+  
+  
+- 特に**差別化財**の需要分析に着目
+  - 同じカテゴリーにおいて数多くのバラエティが展開されている
+  - (参考)同質財：企業間で製品に差がないケース
+  
+
+- 差別化財の需要モデルとして、**離散選択フレームワーク**が用いられる。
+  - 消費者は、複数の選択肢(製品)から一つを選ぶ。
+  - 製品は、水平的・垂直的に差別化されている。
+  - 例：持ち運びやすいが遅いPC・デスクトップの高性能PC
+  
+
+
+---
+## 多項ロジットモデル
+
+- マーケット `\(t\)` において、合計で `\(J_t\)` 個の製品が販売されている
+
+
+- 消費者 `\(i\)` が製品 `\(j\)` を購入した場合の間接効用
+`$$U_{i j t}=\left\{\begin{array}{ll}
+\beta^{0}+\sum_{k=1}^{K} \beta^{k} x_{j t}^{k}-\alpha p_{j t}+\xi_{j t}+\epsilon_{i j t} &amp; j=1, \cdots, J_{t} \\
+\epsilon_{i 0 t} &amp; j=0
+\end{array}\right.$$`
+  - `\(p_{jt}\)`: 価格, `\(x_{jt}^k\)`: 製品属性(サイズ、燃費、馬力などなど)
+  - `\(\xi_{jt}\)`: 観察されない製品属性(誤差項)
+  - `\(\epsilon_{ijt}\)`: 個人・製品レベルの選好へのランダムなショック
+
+
+- アウトサイド・グッズ `\((j=0)\)`  
+  - 「何も購入しない」という選択. 効用水準をゼロと基準化 (location normalization)
+
+
+---
+## 平均効用の定義
+
+- **平均効用**を定義
+`$$\delta_{jt} = \beta^{0}+\sum_{k=1}^{K} \beta^{k} x_{j t}^{k}-\alpha p_{j t}+\xi_{j t}$$`
+
+- すなわち、 `$$U_{ijt} = \delta_{jt} + \epsilon_{ijt}$$`
+- `\(\delta_{jt}\)`は全員に共通な効用部分(平均効用)
+- `\(\epsilon_{ijt}\)` は個々人で異なる効用の部分
+  - 同じ製品であっても、人によって買ったり買わなかったりする。
+
+---
+## 消費者の購入確率
+
+- 消費者は自分の効用が最も高くなるような選択肢を選ぶ
+
+`$$\max_{j\in \{0, 1,\cdots, J_t \}} \delta_{jt} + \epsilon_{ijt}$$`
+
+- `\(\epsilon_{ijt}\)`は個人特有の選好ショック。i.i.d.な第一種極値分布に従うとする。
+
+- ロジット型の購入確率が得られる。
+
+`$$\operatorname{Pr}(j \text { を購入 })=\frac{\exp \left(\beta^{0}+\sum_{k=1}^{K} \beta^{k} x_{j t}^{k}-\alpha p_{j t}+\xi_{j t}\right)}{1+\sum_{l=1}^{J_{t}} \exp \left(\beta^{0}+\sum_{k=1}^{K} \beta^{k} x_{l t}^{k}-\alpha p_{l t}+\xi_{l t}\right)}$$`
+
+- 注： `\(\delta_{0t} = 0, exp(0)=1\)`
+
+---
+## 市場シェア
+
+- 市場における潜在的な消費者数(市場サイズとも呼ぶ)を `\(M_t\)` とする。
+
+
+- 製品 `\(j\)` の需要関数は(サイズ)✕(選択確率)となる。
+
+`$$q_{j t}\left(p_{1 t}, \cdots, p_{J_{t} t}\right)=M_{t} \frac{\exp \left(\beta^{0}+\sum_{k=1}^{K} \beta^{k} x_{j t}^{k}-\alpha p_{j t}+\xi_{j t}\right)}{1+\sum_{l=1}^{J_{t}} \exp \left(\beta^{0}+\sum_{k=1}^{K} \beta^{k} x_{l t}^{k}-\alpha p_{l t}+\xi_{l t}\right)}$$`
+
+
+- 製品 `\(j\)` の需要は、他の全ての製品の価格・性能に依存している！
+
+---
+## 集計データを用いたモデルの推定
+
+- 離散選択モデルは通常、消費者レベルの個票データを用いて推定を行う。
+  - 2024年度の[トピックスレクチャー資料](https://github.com/yutatoyama/discrete_choice_RA_bootcamp)を参照
+
+
+- 仮に、**集計データ**(市場レベルの製品販売数)しかない場合にどうするか？
+
+
+- このようなケースにおいて、離散選択需要モデルを推定する方法を提示したのが、Steven Berry, Ariel Pakes, そして James Levinsohn たちの1990年後半ー2000年代中盤の一連の研究である。
+
+
+- 重要論文：
+  - Berry (1994, *Rand Journal of Economics*)
+  - Berry, Levinsohn, and Pakes (1995, *Econometrica*)
+  - サーベイ：*Handbook of IO Volume 4*における[Berry and Haile (2021)](https://www.nber.org/papers/w29305)と[Gandhi and Nevo (2021)](https://www.nber.org/papers/w29257)
+
+
+---
+## 市場シェアの定義
+
+- 以下のように市場シェアをデータから定義する。(`\(M_t\)` は潜在的な消費者数)
+`$$s_{j t}=\left\{\begin{array}{ll}
+\frac{q_{j t}}{M_{t}} &amp; j=1, \cdots, J_{t} \\
+\frac{M_{t}-\sum_{j=1}^{J_{t}} q_{j t}}{M_{t}} &amp; j=0
+\end{array}\right.$$`
+  
+- モデルの予測
+`$$s_{j t}=\left\{\begin{array}{ll}
+\frac{\exp \left(\delta_{j t}\right)}{1+\sum_{l=1}^{J_{t}} \exp \left(\delta_{l t}\right)} &amp; j=1, \cdots, J_{t} \\
+\frac{1}{1+\sum_{l=1}^{J_{t}} \exp \left(\delta_{l t}\right)} &amp; j=0
+\end{array}\right.$$`
+
+- 平均効用 `\(\delta_{jt} = \beta^{0}+\sum_{k=1}^{K} \beta^{k} x_{j t}^{k}-\alpha p_{j t}+\xi_{j t}\)`
+
+
+
+---
+## Berryのインバージョン(逆変換)
+
+- 式変形すると、以下のような線形の式が得られる。
+`$$\log \left(\frac{s_{j t}}{s_{0 t}}\right)=\beta^{0}+\sum_{k=1}^{K} \beta^{k} x_{j t}^{k}-\alpha p_{j t}+\xi_{j t}$$`
+  - 右辺：製品から得られる(平均)効用
+  - 左辺：市場シェアの対数値
+
+
+- 直観：マーケットシェアの大小は、その製品からの効用の大小を反映している。
+
+
+- この式を推定することで、効用関数内のパラメタ `\(\beta^0,\beta^k, \alpha\)`が得られる。
+  - 注意点: 観察されない製品属性 `\(\xi_{jt}\)` が誤差項となり、これが価格と相関している可能性。
+  - 操作変数による対処が必要。
+
+
+---
+class: title-slide-section, center, middle
+name: logistics
+# レプリケーション課題
+
+
+---
+## レプリケーション課題のタスクリスト
+
+- 基本課題:
+  1. データセット準備 
+  2. BLP (1995) の Table 1を再現
+  3. BLP (1995) の Table 2を再現
+  4. 製品レベルの価格と販売数の相関関係
+  5. BLP (1995) の Table 3
+  6. 差別化操作変数を用いたBerry (1994)'s logitの推定
+  7. 可視化: 需要モデルを用いた需要と価格の関係
+
+  
+- おまけ:
+  1. BLP (1995) の Table 3 Column 2の再現
+  2. 一階条件に基づく限界費用、およびマークアップ(価格と限界費用の差)の推定
+  3. PyBLPパッケージを用いたBLP(1995)のフルモデルの再現
+
+---
+## タスク1:データセット準備
+
+- データセットは、Gentzkow and Shapiro の "Replication of Berry et al. (1995)" から取得したものを利用。
+  - CSVファイルがGithubのレポジトリに入っている。
+  
+  
+- データをRで読み込み、中身について理解を深める。
+
+
+- データ定義表を作成
+  - 各変数について、(1) 変数の定義、(2) 変数の単位、を整理する。
+  - 注: CSVに変数定義が入っていない。
+  - BLP(1995)元論文(特にTable 1)を参考にする。
+  
+  
+- 変数`logit_depvar`が、Berry(1994)における左辺  `\(log(s_{jt})-log(s_{0t})\)` となっている。ただ、データには 市場シェア `\(s_{jt}\)` もあり、これに基づいて `\(log(s_{jt})-log(s_{0t})\)` を計算すると若干のズレが生じる。Table 3の再現では両方を試すこと。
+  
+  
+---
+## タスク2&amp;3: Table 1とTable 2の再現
+
+- 記述統計の表を作成する。
+
+
+---
+## タスク4: 製品レベルの価格と販売数の相関関係
+
+- データを用いて、製品レベルの価格と販売台数の関係についてグラフを作成する。
+  - グラフの作り方はお任せする。
+  
+  
+- 意図: 後に需要関数推定において「価格と販売」の関係を構造(モデル)を通じて分析するが、その準備体操として。
+  - 逆にいうと、相関のグラフで得られる「価格」と「販売」の関係が、後の需要推定で得られる関係と、どの程度異なるか?
+
+
+
+---
+## タスク5: Table 3における分析
+
+- Column 1はBerry logitをOLSで推定。
+
+
+- Column 2のBerry logitをIV(2SLS)で推定。
+  - IVは**正しい定義に基づくBLP操作変数**を用いる。
+  - 注意: 元論文の再現のためには、(1) 誤ったBLP操作変数のConstructionを行い(つまりオリジナルのエラー)、(2) 2SLSではないGMMをする必要がある。これは後述のおまけ課題を参照。
+
+
+- Column 3は価格を各種属性にOLSで回帰。
+
+
+
+- その他注意: Column 1 / 2のIn-elastic demandの計算に際しては、Elasticity計算に用いる価格の係数をRoundingする必要がある。どこでRoundingするかは、Gentzkow-ShapiroのReplication codeを参照。
+
+
+---
+## タスク6:差別化操作変数を用いたBerry (1994)'s logitの推定
+
+- 差別化操作変数(Gandhi and Houde 2020)を用いてBerry logitを推定し、Table 3と同様の内容をレポートする。
+
+- 差別化操作変数の構築方法は「実証ビジエコ」の原稿(後述)を参照
+
+
+---
+## タスク7: 需要推定結果に基づく企業ごとの価格と需要・収入の関係
+
+
+- 推定した需要関数を用いた分析。
+  - タスク5におけるBerry logit + 正しいBLPIVの結果を利用する。
+
+
+- 各企業ごとに、その企業が販売する製品価格を一律に変更(X%ずつ上昇・下落)したときに、需要・収入がどう変化するかをプロットする。
+  - その際、他の企業が販売する製品価格は固定してOK。
+  
+  
+- なお、他に面白いエクササイズが思いついたら、適宜試して頂いてOK。
+
+
+
+
+---
+## 時間があった場合のおまけ課題
+
+- **【重要】** 仮に時間があったとしてもベースライン課題を磨くことを強く推奨します。
+  - おまけ課題はBootcamp後に取り組むなどでも良いかも。
+
+
+- おまけ1: BLP(1995) Table 3 Column 2 の再現
+  - 詳細は次スライド
+
+
+- おまけ2: 価格付けの一階条件を用いて、限界費用を推定する。
+  - 詳細はビジエコ5章及び[講義資料](https://yutatoyama.github.io/Applied_Econometrics_JPN/09_Berry_Logit/09_02_App_SupplySide.pdf)
+  
+  
+- おまけ3: PyBLPを用いて、BLP(1995)のフルモデルを再現。
+  - Conlon and Gortmaker (2020, RAND) を参照。
+  
+
+
+---
+## おまけ課題1の詳細
+
+- BLP(1995) Table 3 Column 2 の再現のためには、
+  - (1) 誤ったBLP操作変数のConstructionを行い(つまりオリジナルのエラー)
+  - (2) 2SLSではないGMM
+  
+  
+- 前者については、Gentzkow-Shapiroのレプリケーションパッケージを参照。
+
+
+- 後者については、以下のTwo-step GMMが必要
+  - First-stageにおいて、Identity matrixを荷重行列としてGMM
+  - First stageの結果に基づいて、Centeringをした共分散行列で荷重行列を作成。それを用いて再びGMM
+  - `momentfit`パッケージの`gmm4`関数を利用する。以下例:
+
+
+``` r
+mod2 &lt;- gmm4(y ~ X , ~ Z,
+             data= data2 , 
+             centeredVcov = TRUE, vcov="MDS", initW = "ident") 
+```
+
+---
+class: title-slide-section, center, middle
+name: logistics
+# 進め方に関して
+
+
+---
+## 参考になるであろう資料
+
+- 上武・遠山・若森・渡辺「実証ビジネス・エコノミクス」の書籍原稿(3,4,5章)
+  - Githubレポの`Material`フォルダに格納。基本必要な事項はすべてこちらに書いてある。
+  - **無断配布・転載厳禁**
+  - 実証ビジエコの[サポートサイト](https://sites.google.com/view/keisemi-ebiz/)
+  
+  
+- 「応用計量経済学」の[授業スライド](https://yutatoyama.github.io/Applied_Econometrics_JPN/)
+  - Berry logitに加えて、`fixest`パッケージを使った線形回帰(操作変数含む)の解説もある。
+
+
+- Gentzkow-Shapiroの"Replication of Berry et al. (1995)"
+  - 解説PDF: https://shapiro.scholars.harvard.edu/file_url/159
+  - Code and Data: https://shapiro.scholars.harvard.edu/file_url/146
+  - CodeはStataとMatlabだが参考になる。
+  
+  
+- 去年の[トピックスレクチャー資料](https://github.com/yutatoyama/discrete_choice_RA_bootcamp). テーマ: 離散選択モデル
+
+---
+## Github
+
+
+- 各人にプライベートレポジトリへのアクセスを付与する。
+
+
+- 現状のディレクトリ構造
+  - `Instruction`ディレクトリ: タスクのInstructionがある。**絶対に変更しない**
+  - `Data`ディレクトリ: タスクで使うCSVデータがある。**絶対に変更しない**
+  - `Material`ディレクトリ: 論文やビジエコ原稿などのマテリアル。**絶対に変更しない**
+  
+  
+- 進め方:
+  - 各作業班で、作業用ブランチを作成する。
+  - 最終的なアウトプットとして、`Workspace_teamX`のようなディレクトリをレポ直下に作り、そこにアウトプット(コード、レポート、など)を入れる。
+  - その上でmainブランチにプルリクエストを送る。
+
+---
+## アウトプットの形の例
+
+- `/&lt;home&gt;/Workspace_teamX`というディレクトリ直下に、以下のようなものを作成する。
+  - `Report_teamX.rmd`: レポートのRMDファイル。
+  - `Report_teamX.html`: 上をコンパイルしたもの
+  - `output`ディレクトリ: 作成した図表ファイルを保管。
+  - `code`ディレクトリ: もし関数を別途Rファイルに保管した場合。
+  
+
+- 注意: Working directory を意識する。
+  - 他人(私)の環境でコードが実行される(コンパイル可能)なようにすること。
+  - 元データが`/&lt;home&gt;/Data`に入っていることに注意する!
+
+---
+## アドバイス: パターン・ランゲージカードより
+
+- 「最初から最後までワンクリック」
+
+- 「レプリケーション・パッケージ」
+
+- 「一貫した簡潔な名前と記法」
+
+---
+## 個人的メッセージ: 「生産者」としての責任を持つ
+
+- RAとは： 消費者 から **生産者** への移行過程
+
+
+- 生産者として、自分自身が作ったものに責任を持つ
+  - 学術論文でも、実務(データ分析)でも同じ。
+
+
+- 決して**無責任なアウトプット**を出さない。
+  - 生成AIがSuggestしたコードを理解せずに利用する。
+  - 可読性が低い(他の人がチェックできない)コードを書く。
+  - アウトプットの説明・解説をしない。(図表を作成して満足して終わり)
+  - 回帰を回すだけなら**誰でも(生成AIでも)できます**。
+
+
+- 課題を通じて、単に学術的知見だけでなく、プロとしての仕事をする姿勢を少しでも学んでもらえれば幸いです。
+
+    </textarea>
+<style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
+<script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
+<script>var slideshow = remark.create({
+"countIncrementalSlides": false,
+"highlightLines": true,
+"highlightStyle": "github",
+"ratio": "16:9"
+});
+if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
+  window.dispatchEvent(new Event('resize'));
+});
+(function(d) {
+  var s = d.createElement("style"), r = d.querySelector(".remark-slide-scaler");
+  if (!r) return;
+  s.type = "text/css"; s.innerHTML = "@page {size: " + r.style.width + " " + r.style.height +"; }";
+  d.head.appendChild(s);
+})(document);
+
+(function(d) {
+  var el = d.getElementsByClassName("remark-slides-area");
+  if (!el) return;
+  var slide, slides = slideshow.getSlides(), els = el[0].children;
+  for (var i = 1; i < slides.length; i++) {
+    slide = slides[i];
+    if (slide.properties.continued === "true" || slide.properties.count === "false") {
+      els[i - 1].className += ' has-continuation';
+    }
+  }
+  var s = d.createElement("style");
+  s.type = "text/css"; s.innerHTML = "@media print { .has-continuation { display: none; } }";
+  d.head.appendChild(s);
+})(document);
+// delete the temporary CSS (for displaying all slides initially) when the user
+// starts to view slides
+(function() {
+  var deleted = false;
+  slideshow.on('beforeShowSlide', function(slide) {
+    if (deleted) return;
+    var sheets = document.styleSheets, node;
+    for (var i = 0; i < sheets.length; i++) {
+      node = sheets[i].ownerNode;
+      if (node.dataset["target"] !== "print-only") continue;
+      node.parentNode.removeChild(node);
+    }
+    deleted = true;
+  });
+})();
+// add `data-at-shortcutkeys` attribute to <body> to resolve conflicts with JAWS
+// screen reader (see PR #262)
+(function(d) {
+  let res = {};
+  d.querySelectorAll('.remark-help-content table tr').forEach(tr => {
+    const t = tr.querySelector('td:nth-child(2)').innerText;
+    tr.querySelectorAll('td:first-child .key').forEach(key => {
+      const k = key.innerText;
+      if (/^[a-z]$/.test(k)) res[k] = t;  // must be a single letter (key)
+    });
+  });
+  d.body.setAttribute('data-at-shortcutkeys', JSON.stringify(res));
+})(document);
+(function() {
+  "use strict"
+  // Replace <script> tags in slides area to make them executable
+  var scripts = document.querySelectorAll(
+    '.remark-slides-area .remark-slide-container script'
+  );
+  if (!scripts.length) return;
+  for (var i = 0; i < scripts.length; i++) {
+    var s = document.createElement('script');
+    var code = document.createTextNode(scripts[i].textContent);
+    s.appendChild(code);
+    var scriptAttrs = scripts[i].attributes;
+    for (var j = 0; j < scriptAttrs.length; j++) {
+      s.setAttribute(scriptAttrs[j].name, scriptAttrs[j].value);
+    }
+    scripts[i].parentElement.replaceChild(s, scripts[i]);
+  }
+})();
+(function() {
+  var links = document.getElementsByTagName('a');
+  for (var i = 0; i < links.length; i++) {
+    if (/^(https?:)?\/\//.test(links[i].getAttribute('href'))) {
+      links[i].target = '_blank';
+    }
+  }
+})();
+// adds .remark-code-has-line-highlighted class to <pre> parent elements
+// of code chunks containing highlighted lines with class .remark-code-line-highlighted
+(function(d) {
+  const hlines = d.querySelectorAll('.remark-code-line-highlighted');
+  const preParents = [];
+  const findPreParent = function(line, p = 0) {
+    if (p > 1) return null; // traverse up no further than grandparent
+    const el = line.parentElement;
+    return el.tagName === "PRE" ? el : findPreParent(el, ++p);
+  };
+
+  for (let line of hlines) {
+    let pre = findPreParent(line);
+    if (pre && !preParents.includes(pre)) preParents.push(pre);
+  }
+  preParents.forEach(p => p.classList.add("remark-code-has-line-highlighted"));
+})(document);</script>
+
+<script>
+slideshow._releaseMath = function(el) {
+  var i, text, code, codes = el.getElementsByTagName('code');
+  for (i = 0; i < codes.length;) {
+    code = codes[i];
+    if (code.parentNode.tagName !== 'PRE' && code.childElementCount === 0) {
+      text = code.textContent;
+      if (/^\\\((.|\s)+\\\)$/.test(text) || /^\\\[(.|\s)+\\\]$/.test(text) ||
+          /^\$\$(.|\s)+\$\$$/.test(text) ||
+          /^\\begin\{([^}]+)\}(.|\s)+\\end\{[^}]+\}$/.test(text)) {
+        code.outerHTML = code.innerHTML;  // remove <code></code>
+        continue;
+      }
+    }
+    i++;
+  }
+};
+slideshow._releaseMath(document);
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+(function () {
+  var script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src  = 'https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML';
+  if (location.protocol !== 'file:' && /^https?:/.test(script.src))
+    script.src  = script.src.replace(/^https?:/, '');
+  document.getElementsByTagName('head')[0].appendChild(script);
+})();
+</script>
+  </body>
+</html>

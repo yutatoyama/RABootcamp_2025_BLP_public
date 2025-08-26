@@ -1,0 +1,38 @@
+
+\documentclass{standalone}
+\usepackage{tabularray}
+\usepackage{graphicx}
+\usepackage{rotating}
+\usepackage{float}
+\usepackage[normalem]{ulem}
+\usepackage[x11names, svgnames]{xcolor}
+\UseTblrLibrary{booktabs}
+\UseTblrLibrary{siunitx}
+\newcommand{\tinytableTabularrayUnderline}[1]{\underline{#1}}
+\newcommand{\tinytableTabularrayStrikeout}[1]{\sout{#1}}
+\NewTableCommand{\tinytableDefineColor}[3]{\definecolor{#1}{#2}{#3}}
+\begin{document}
+\minipage{\textwidth}
+\begin{table}
+\centering
+\begin{tblr}[         %% tabularray outer open
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]Q[]Q[]Q[]},
+cell{1}{2}={c=5,}{halign=c,},
+}                     %% tabularray inner close
+\toprule
+& Percentile &  &  &  &  \\ \cmidrule[lr]{2-6}
+Variable & 0 & 25 & 50 & 75 & 100 \\ \midrule %% TinyTableHeader
+Price & 3.3932670 & 6.7137546 & 8.7286501 & 13.0740741 & 68.5967742 \\
+Sales & 0.0490000 & 15.6030000 & 47.3500000 & 109.0020000 & 646.5260000 \\
+HP/Wt & 0.1704545 & 0.3365854 & 0.3750493 & 0.4275093 & 0.9475806 \\
+Size & 0.7560000 & 1.1312790 & 1.2698270 & 1.4527000 & 1.8880000 \\
+MP$ & 0.8460695 & 1.5570149 & 2.0104167 & 2.4828479 & 6.4368266 \\
+MPG & 0.9130000 & 1.7000000 & 2.0000000 & 2.5000000 & 5.3000000 \\
+\bottomrule
+\end{tblr}
+\end{table}
+\endminipage
+\end{document}
+

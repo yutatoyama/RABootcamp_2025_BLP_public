@@ -1,0 +1,315 @@
+---
+title: "Report_team10"
+output: html_document
+date: "2025-08-23"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+# library準備
+library(tidyverse)
+library(gt)
+library(AER)
+library(modelsummary)
+library(stargazer)
+```
+
+# Task 1
+
+```{r}
+# データの読み込み
+df_raw <- read_csv("../Data/blp_1999_data.csv")
+
+# 定義表の作成
+df_def <- tribble(~Name, ~Definition, ~Units, 
+                 "model_id", "ID of model", NA,
+                 "car_id", "ID of car", NA,
+                 "firm_id", "ID of firm", NA,
+                 "price", "Price of vehicle", "$1,000",
+                 "domestic", "Dummy var of if location of car firm hq is domestic", "1 = TRUE/0 = FALSE",
+                 "japan", "Dummy var of if location of car firm hq is japan", "1 = TRUE/0 = FALSE",
+                 "european", "Dummy var of if location of car firm hq is european", "1 = TRUE/0 = FALSE",
+                 "const", "Constant value of 1", NA,
+                 "hpwt", "The ratio of horsepower to weight", "HP/10 lbs",
+                 "air", "Dummy var of if air conditioning is standard", "1 = TRUE/0 = FALSE",
+                 "mpd", "The number of ten mile increments one could drive for $1 worth of gasoline", "10 mile/$1",
+                 "space", "Length times width of vehicle" , "unknown",
+                 "mpg", "Tens of miles pre gallon","10 mile/gallon",
+                 "trend","Years since 1971","years",
+                 "year","Manufactured year","years",
+                 "share","Market share","fraction",
+                 "quntity","The number of bought vehicle","1,000 vehicles",
+                 "logit_depvar", "Differnce of log of share and log of not purchased share", NA)
+
+df_def |>
+  gt() |>
+  tab_header(title = "データ定義表")
+```
+
+## データ内のlogit_depvarを再計算
+
+```{r}
+# logit depvarの再計算 (logit_new)
+df_share <- df_raw |>
+  select(-19) |>
+  group_by(year) |>
+  mutate(s0 = 1 - sum(share),
+         "log_new" = log(share) - log(s0)) |>
+  ungroup()
+```
+
+
+# Task 2 Replicate Table1
+
+```{r}
+# 各変数における年度ごとの売り上げ加重平均
+df_wm_year <- df_raw |>
+  select(-"...19")|>
+  mutate(Year = as.character(1900 + year)) |>
+  group_by(Year) |>
+  summarise(
+    "No. of Models" = sum(const),
+    Quantity = mean(quantity),
+    Price = sum(price * share) / sum(share),
+    Domestic = sum(domestic * share) / sum(share),
+    Japan = sum(japan * share) / sum(share),
+    European = sum(european * share) / sum(share),
+    "HP/Wt" = sum(hpwt * share) / sum(share),
+    Size = sum(space * share) / sum(share),
+    Air = sum(air * share) / sum(share),
+    MPG = sum(mpg * share) / sum(share),
+    "MP$" = sum(mpd * share) / sum(share)
+    )
+
+# 各変数におけるすべての年度の売り上げ加重平均
+df_wm_all <- df_raw |>
+  select(-"...19")|>
+  summarise(
+    Year = "All",
+    "No. of Models" = sum(const),
+    Quantity = mean(quantity),
+    Price = sum(price * quantity) / sum(quantity),
+    Domestic = sum(domestic * quantity) / sum(quantity),
+    Japan = sum(japan * quantity) / sum(quantity),
+    European = sum(european * quantity) / sum(quantity),
+    "HP/Wt" = sum(hpwt * quantity) / sum(quantity),
+    Size = sum(space * quantity) / sum(quantity),
+    Air = sum(air * quantity) / sum(quantity),
+    MPG = sum(mpg * quantity) / sum(quantity),
+    "MP$" = sum(mpd * quantity) / sum(quantity)
+  )
+
+
+# Table1の複製
+Table1 <- bind_rows(df_wm_year,df_wm_all) |>
+  gt() |>
+  fmt_number(columns = 3:12,
+             decimals = 3) |>
+  tab_header(title = "Table 1",subtitle = "descriptive statistics")
+
+Table1
+
+# logit depvar
+df_share <- df_raw |>
+  select(-19) |>
+  group_by(year) |>
+  mutate(s0 = 1 - sum(share),
+         "log_new" = log(share) - log(s0)) |>
+  ungroup()
+  
+
+
+```
+
+# Task3
+
+```{r}
+# 最小値、四分位数、最大値の表作成
+Table2 <- 
+  df_raw |>
+  reframe(
+    Price = quantile(df_raw$price, c(0,0.25,0.5,0.75,1)),
+    Sales = quantile(df_raw$quantity,c(0,0.25,0.5,0.75,1)),
+    "HP/weight" = quantile(df_raw$hpwt,c(0,0.25,0.5,0.75,1)),
+    Size = quantile(df_raw$space,c(0,0.25,0.5,0.75,1)),
+    "MP$" = quantile(df_raw$mpd,c(0,0.25,0.5,0.75,1))*10,
+    MPG = quantile(df_raw$mpg,c(0,0.25,0.5,0.75,1))*10
+    ) |>
+   t() |>
+  as.data.frame() |>
+  rownames_to_column(var = "Variable")
+
+# 列名の挿入
+colnames(Table2) <- c("Variable", "0", "25", "50", "75", "100")
+
+# Table2の出力
+Table2 |>
+  gt() |>
+  fmt_number(rows = 1:4,
+             decimals = 3) |>
+  fmt_number(rows = 5,
+             decimals = 2) |>
+  fmt_number(rows = 6,
+             decimals = 0) |>
+  tab_spanner(columns = 2:6, label = "Percentile") |>
+  tab_header(
+    title = "Table2",
+    subtitle = "The Range of Continuous Demand Charactaristics"
+    )
+```
+
+# Task 4
+
+```{r}
+# 製品レベルの価格と販売数の相関関係
+df_raw |>
+  ggplot(aes(x = price, y = quantity)) + 
+  geom_point() +
+  geom_hline(yintercept = 0, color = "black") +
+  geom_vline(xintercept = 0, color = "black") +
+  geom_smooth(method = "lm") +
+  labs(
+    title = "製品レベルの価格と販売数の相関関係",
+    x = "価格",
+    y = "販売台数",
+    caption = "青線は価格による線形回帰"
+  )
+```
+
+# Task5
+
+## Column 1
+
+```{r}
+# OLS Logit Demand
+OLS_Logit <- lm(logit_depvar ~ hpwt + air + mpd + space + price, 
+                data = df_raw)
+
+# No. Inelastic Demands
+col1_ela <- -round(OLS_Logit$coefficients["price"], 
+                   digits = 3) * df_raw$price * (1 - df_raw$share)
+
+paste0("No. of Inelastic Demands: ", sum(col1_ela < 1))
+```
+
+## Column 2(IV)
+
+```{r}
+# IVを作成
+df_IV <- df_share |>
+  group_by(year,firm_id) |>
+  mutate(
+    hpwt_sum = sum(hpwt),
+    air_sum = sum(air),
+    mpd_sum = sum(mpd),
+    space_sum = sum(space),
+    const_sum = sum(const)
+    ) |>
+  mutate(
+    hpwt_other = hpwt_sum - hpwt,
+    air_other = air_sum - air,
+    mpd_other = mpd_sum - mpd,
+    space_other = space_sum - space,
+    const_other = const_sum - const
+    ) |>
+  ungroup() |>
+  group_by(year) |>
+  mutate(
+    hpwt_rival = sum(hpwt) - hpwt_sum,
+    air_rival = sum(air) - air_sum,
+    mpd_rival = sum(mpd) - mpd_sum,
+    space_rival = sum(space) - space_sum,
+    const_rival = sum(const) - const_sum
+    )
+
+# IV regression
+model_IV <- 
+  ivreg(logit_depvar ~ hpwt + air + mpd + space + price |
+          hpwt + air + mpd + space
+        + hpwt_other + air_other + mpd_other + space_other + const_other
+        + hpwt_rival + air_rival + mpd_rival + space_rival + const_rival, 
+        data = df_IV)
+
+# No. Inelastic Demands
+col2_ela <- -round(model_IV$coefficients["price"], 
+                   digits = 3) * df_raw$price * (1 - df_raw$share)
+
+paste0("No. of Inelastic Demands: ", sum(col2_ela < 1))
+```
+
+## Column 3
+
+```{r}
+# OLS ln(price) on w
+OLS_lprice <- lm(log(price) ~ log(hpwt) + air + log(mpg)
+                 + log(space) + year, data = df_raw)
+```
+
+## Task5 表作成
+
+```{r}
+# 各モデルをリストに挿入
+models <- list(
+  "OLS_Logit" = OLS_Logit,
+  "model_IV" = model_IV,
+  "OLS_lprice" = OLS_lprice
+)
+
+# Table3を作成
+modelsummary(
+  models,
+  statistic = "({std.error})",
+  gof_omit = "IC|F|Log|Adj",
+  output = "gt"
+  ) |>
+  tab_header(title = "Table3", subtitle = "Results with Logit Demand and Marginal Cost Pricing")
+```
+
+# Task7
+
+```{r}
+# 潜在消費者数を計算
+df_demand <- 
+  df_share |>
+  mutate(market = quantity / share) |>
+  select(-(5:14), -19, -share, -quantity)
+
+# 価格の変化に対する需要の変化を求める関数の作成
+func_demand <- function(target_year, target_car, p_change) {
+  new_logit <- exp(df_demand$log_new[df_demand$car_id == target_car] +
+          model_IV$coefficients["price"]	*
+            df_demand$price[df_demand$car_id == target_car] * p_change)
+  denom <- 1 + sum(exp(df_demand$log_new[df_demand$year == target_year])) -
+    exp(df_demand$log_new[df_demand$car_id == target_car]) +
+    new_logit
+  demand <- df_demand$market[df_demand$car_id == target_car] * new_logit / denom
+  return (demand)
+}
+
+# 1971年度の車種129番を例として図示
+curve(
+  func_demand(target_year = 71, target_car = 129, p_change = x),
+  from = -1, to = 1,
+  xlab = "Price_Change", ylab = "Demand"
+  )
+```
+
+```{r}
+# 価格の変化に対する収入の変化を求める関数の作成
+func_profit <- function(target_year, target_car, p_change) {
+  target_price <- df_demand$price[df_demand$car_id == target_car] * (1 + p_change)
+  profit <- func_demand(target_year, target_car, p_change) * target_price
+  return (profit)
+}
+
+# 1971年度の車種129番を例として図示
+curve(
+  func_profit(target_year = 71, target_car = 129, p_change = x),
+  from = -1, to = 1,
+  xlab = "Price_Change", ylab = "Demand"
+)
+```
+

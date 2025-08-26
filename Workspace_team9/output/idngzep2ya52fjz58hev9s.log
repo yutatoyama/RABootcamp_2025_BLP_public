@@ -1,0 +1,383 @@
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.8.8)  25 AUG 2025 16:52
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**idngzep2ya52fjz58hev9s.tex
+(./idngzep2ya52fjz58hev9s.tex
+LaTeX2e <2025-06-01> patch level 1
+L3 programming layer <2025-07-20>
+(c:/texlive/2025/texmf-dist/tex/latex/standalone/standalone.cls
+Document Class: standalone 2025/02/22 v1.5a Class to compile TeX sub-files stan
+dalone
+(c:/texlive/2025/texmf-dist/tex/latex/tools/shellesc.sty
+Package: shellesc 2023/07/08 v1.0d unified shell escape interface for LaTeX
+Package shellesc Info: Restricted shell escape enabled on input line 77.
+) (c:/texlive/2025/texmf-dist/tex/generic/iftex/ifluatex.sty
+Package: ifluatex 2019/10/25 v1.5 ifluatex legacy package. Use iftex instead.
+(c:/texlive/2025/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+)) (c:/texlive/2025/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
+(c:/texlive/2025/texmf-dist/tex/generic/xkeyval/xkeyval.tex (c:/texlive/2025/te
+xmf-dist/tex/generic/xkeyval/xkvutils.tex
+\XKV@toks=\toks17
+\XKV@tempa@toks=\toks18
+(c:/texlive/2025/texmf-dist/tex/generic/xkeyval/keyval.tex))
+\XKV@depth=\count271
+File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
+))
+\sa@internal=\count272
+\c@sapage=\count273
+(c:/texlive/2025/texmf-dist/tex/latex/standalone/standalone.cfg
+File: standalone.cfg 2025/02/22 v1.5a Default configuration file for 'standalon
+e' class
+) (c:/texlive/2025/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(c:/texlive/2025/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count274
+\c@section=\count275
+\c@subsection=\count276
+\c@subsubsection=\count277
+\c@paragraph=\count278
+\c@subparagraph=\count279
+\c@figure=\count280
+\c@table=\count281
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen148
+)
+\sa@box=\box53
+) (c:/texlive/2025/texmf-dist/tex/latex/tabularray/tabularray.sty
+Package: tabularray 2025-03-11 v2025A Typeset tabulars and arrays with LaTeX3
+\l__tblr_a_int=\count282
+\l__tblr_c_int=\count283
+\l__tblr_r_int=\count284
+\l__tblr_d_dim=\dimen149
+\l__tblr_h_dim=\dimen150
+\l__tblr_o_dim=\dimen151
+\l__tblr_p_dim=\dimen152
+\l__tblr_q_dim=\dimen153
+\l__tblr_r_dim=\dimen154
+\l__tblr_s_dim=\dimen155
+\l__tblr_t_dim=\dimen156
+\l__tblr_v_dim=\dimen157
+\l__tblr_w_dim=\dimen158
+\l__tblr_a_box=\box54
+\l__tblr_b_box=\box55
+\l__tblr_c_box=\box56
+\l__tblr_d_box=\box57
+\c@tblrcount=\count285
+\c@rownum=\count286
+\c@colnum=\count287
+\c@rowcount=\count288
+\c@colcount=\count289
+\abovesep=\dimen159
+\belowsep=\dimen160
+\leftsep=\dimen161
+\rightsep=\dimen162
+\gTblrLevelInt=\count290
+\g__tblr_data_row_key_count_int=\count291
+\g__tblr_data_column_key_count_int=\count292
+\g__tblr_data_cell_key_count_int=\count293
+\g__tblr_array_int=\count294
+\l__tblr_key_count_int=\count295
+\l__tblr_key_quotient_int=\count296
+\l__tblr_key_quotient_two_int=\count297
+\l__tblr_key_remainder_int=\count298
+\g__tblr_data_str_value_count_int=\count299
+\lTblrChildTotalInt=\count300
+\lTblrChildHtotalInt=\count301
+\lTblrChildVtotalInt=\count302
+\l__child_diff_h_int=\count303
+\l__child_diff_v_int=\count304
+\l__child_sign_h_int=\count305
+\l__child_sign_v_int=\count306
+\l__child_step_int=\count307
+\lTblrDefaultHruleWidthDim=\dimen163
+\lTblrDefaultVruleWidthDim=\dimen164
+\l__tblr_split_balance_int=\count308
+\l__tblr_strut_dp_dim=\dimen165
+\l__tblr_strut_ht_dim=\dimen166
+\g__tblr_cell_wd_dim=\dimen167
+\g__tblr_cell_ht_dim=\dimen168
+\g__tblr_cell_head_dim=\dimen169
+\g__tblr_cell_foot_dim=\dimen170
+\l__tblr_measured_cell_box=\box58
+\g__tblr_last_box=\box59
+\l__tblr_temp_box=\box60
+\l__tblr_column_target_dim=\dimen171
+\l__tblr_hfuzz_dim=\dimen172
+\l__tblr_caption_box=\box61
+\l__tblr_caption_left_box=\box62
+\lTblrRowHeadInt=\count309
+\lTblrRowFootInt=\count310
+\l__tblr_row_head_box=\box63
+\l__tblr_row_foot_box=\box64
+\l__tblr_row_head_foot_dim=\dimen173
+\lTblrTableWidthDim=\dimen174
+\l__tblr_table_firsthead_box=\box65
+\l__tblr_table_middlehead_box=\box66
+\l__tblr_table_lasthead_box=\box67
+\l__tblr_table_firstfoot_box=\box68
+\l__tblr_table_middlefoot_box=\box69
+\l__tblr_table_lastfoot_box=\box70
+\l__tblr_remain_height_dim=\dimen175
+\l__tblr_long_from_int=\count311
+\l__tblr_long_to_int=\count312
+\l__tblr_curr_i_int=\count313
+\l__tblr_prev_i_int=\count314
+\lTblrTablePageInt=\count315
+\l__tblr_table_head_box=\box71
+\l__tblr_table_foot_box=\box72
+\l__tblr_table_head_foot_dim=\dimen176
+\l__tblr_table_head_body_foot_dim=\dimen177
+\l__tblr_table_box=\box73
+\lTblrRowFirstInt=\count316
+\lTblrRowLastInt=\count317
+\l__tblr_table_hlines_box=\box74
+\l__tblr_hline_box=\box75
+\l__tblr_row_box=\box76
+\l__tblr_col_o_wd_dim=\dimen178
+\l__tblr_col_b_wd_dim=\dimen179
+\l__tblr_hline_leftskip_dim=\dimen180
+\l__tblr_hline_rightskip_dim=\dimen181
+\l__tblr_row_ht_dim=\dimen182
+\l__tblr_row_dp_dim=\dimen183
+\l__tblr_row_abovesep_dim=\dimen184
+\l__tblr_row_belowsep_dim=\dimen185
+\l__tblr_row_vlines_box=\box77
+\l__tblr_vline_box=\box78
+\l__tblr_cell_box=\box79
+\l__tblr_row_upper_dim=\dimen186
+\l__tblr_row_lower_dim=\dimen187
+\l__tblr_row_vpace_dim=\dimen188
+\l__tblr_vline_aboveskip_dim=\dimen189
+\l__tblr_vline_belowskip_dim=\dimen190
+\lTblrCellRowSpanInt=\count318
+\lTblrCellColSpanInt=\count319
+\l__tblr_cell_wd_dim=\dimen191
+\l__tblr_cell_ht_dim=\dimen192
+\lTblrCellAboveBorderWidthDim=\dimen193
+\lTblrCellBelowBorderWidthDim=\dimen194
+\lTblrCellLeftBorderWidthDim=\dimen195
+\lTblrCellRightBorderWidthDim=\dimen196
+\l__tblr_diag_box=\box80
+\l__tblr_cell_inner_wd_dim=\dimen197
+\l__tblr_cell_inner_dp_dim=\dimen198
+\l__tblr_cell_hanchor_dim=\dimen199
+\l__tblr_last_cell_table_ht_dim=\dimen256
+\l__tblr_last_cell_table_dp_dim=\dimen257
+\l__tblr_last_vline_wd_dim=\dimen258
+\l__tblr_tikz_node_box=\box81
+) (c:/texlive/2025/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+(c:/texlive/2025/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+(c:/texlive/2025/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+) (c:/texlive/2025/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: xetex.def on input line 106.
+(c:/texlive/2025/texmf-dist/tex/latex/graphics-def/xetex.def
+File: xetex.def 2022/09/22 v5.0n Graphics/color driver for xetex
+))
+\Gin@req@height=\dimen259
+\Gin@req@width=\dimen260
+) (c:/texlive/2025/texmf-dist/tex/latex/graphics/rotating.sty
+Package: rotating 2025/01/14 v2.16e rotated objects in LaTeX
+(c:/texlive/2025/texmf-dist/tex/latex/base/ifthen.sty
+Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
+)
+\c@r@tfl@t=\count320
+\rotFPtop=\skip51
+\rotFPbot=\skip52
+\rot@float@box=\box82
+\rot@mess@toks=\toks19
+) (c:/texlive/2025/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count321
+\float@exts=\toks20
+\float@box=\box83
+\@float@everytoks=\toks21
+\@floatcapt=\box84
+) (c:/texlive/2025/texmf-dist/tex/generic/ulem/ulem.sty
+\UL@box=\box85
+\UL@hyphenbox=\box86
+\UL@skip=\skip53
+\UL@hook=\toks22
+\UL@height=\dimen261
+\UL@pe=\count322
+\UL@pixel=\dimen262
+\ULC@box=\box87
+Package: ulem 2019/11/18
+\ULdepth=\dimen263
+) (c:/texlive/2025/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+(c:/texlive/2025/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: xetex.def on input line 274.
+(c:/texlive/2025/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+) (c:/texlive/2025/texmf-dist/tex/latex/xcolor/x11nam.def
+File: x11nam.def 2024/09/29 v3.02 Predefined colors according to Unix/X11 (UK)
+) (c:/texlive/2025/texmf-dist/tex/latex/xcolor/svgnam.def
+File: svgnam.def 2024/09/29 v3.02 Predefined colors according to SVG 1.1 (UK)
+) (c:/texlive/2025/texmf-dist/tex/latex/ninecolors/ninecolors.sty
+Package: ninecolors 2022-02-13 v2022D Select colors with proper color contrast
+(c:/texlive/2025/texmf-dist/tex/latex/l3packages/xparse/xparse.sty (c:/texlive/
+2025/texmf-dist/tex/latex/l3kernel/expl3.sty
+Package: expl3 2025-07-20 L3 programming layer (loader) 
+(c:/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-xetex.def
+File: l3backend-xetex.def 2025-06-09 L3 backend support: XeTeX
+\g__graphics_track_int=\count323
+\g__pdfannot_backend_int=\count324
+\g__pdfannot_backend_link_int=\count325
+))
+Package: xparse 2024-08-16 L3 Experimental document command parser
+)) (c:/texlive/2025/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen264
+\lightrulewidth=\dimen265
+\cmidrulewidth=\dimen266
+\belowrulesep=\dimen267
+\belowbottomsep=\dimen268
+\aboverulesep=\dimen269
+\abovetopsep=\dimen270
+\cmidrulesep=\dimen271
+\cmidrulekern=\dimen272
+\defaultaddspace=\dimen273
+\@cmidla=\count326
+\@cmidlb=\count327
+\@aboverulesep=\dimen274
+\@belowrulesep=\dimen275
+\@thisruleclass=\count328
+\@lastruleclass=\count329
+\@thisrulewidth=\dimen276
+) (c:/texlive/2025/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/02/11 v2.5l e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count330
+) (c:/texlive/2025/texmf-dist/tex/latex/siunitx/siunitx.sty
+Package: siunitx 2025-07-09 v3.4.14 A comprehensive (SI) units package
+\l__siunitx_number_uncert_offset_int=\count331
+\l__siunitx_number_exponent_fixed_int=\count332
+\l__siunitx_number_min_decimal_int=\count333
+\l__siunitx_number_min_integer_int=\count334
+\l__siunitx_number_round_precision_int=\count335
+\l__siunitx_number_lower_threshold_int=\count336
+\l__siunitx_number_upper_threshold_int=\count337
+\l__siunitx_number_group_first_int=\count338
+\l__siunitx_number_group_size_int=\count339
+\l__siunitx_number_group_minimum_int=\count340
+\l__siunitx_angle_tmp_dim=\dimen277
+\l__siunitx_angle_marker_box=\box88
+\l__siunitx_angle_unit_box=\box89
+\l__siunitx_compound_count_int=\count341
+(c:/texlive/2025/texmf-dist/tex/latex/translations/translations.sty
+Package: translations 2022/02/05 v1.12 internationalization of LaTeX2e packages
+ (CN)
+(c:/texlive/2025/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+(c:/texlive/2025/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+) (c:/texlive/2025/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode not found.
+)) (c:/texlive/2025/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+(c:/texlive/2025/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks23
+\ex@=\dimen278
+))
+\l__siunitx_table_tmp_box=\box90
+\l__siunitx_table_tmp_dim=\dimen279
+\l__siunitx_table_column_width_dim=\dimen280
+\l__siunitx_table_integer_box=\box91
+\l__siunitx_table_decimal_box=\box92
+\l__siunitx_table_uncert_box=\box93
+\l__siunitx_table_before_box=\box94
+\l__siunitx_table_after_box=\box95
+\l__siunitx_table_before_dim=\dimen281
+\l__siunitx_table_carry_dim=\dimen282
+\l__siunitx_unit_tmp_int=\count342
+\l__siunitx_unit_position_int=\count343
+\l__siunitx_unit_total_int=\count344
+(c:/texlive/2025/texmf-dist/tex/latex/tools/array.sty
+Package: array 2025/06/08 v2.6j Tabular extension package (FMi)
+\col@sep=\dimen283
+\ar@mcellbox=\box96
+\extrarowheight=\dimen284
+\NC@list=\toks24
+\extratabsurround=\skip54
+\backup@length=\skip55
+\ar@cellbox=\box97
+))
+Package translations Info: No language package found. I am going to use `englis
+h' as default language. on input line 14.
+No file idngzep2ya52fjz58hev9s.aux.
+\openout1 = `idngzep2ya52fjz58hev9s.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+
+(c:/texlive/2025/texmf-dist/tex/latex/translations/translations-basic-dictionar
+y-english.trsl
+File: translations-basic-dictionary-english.trsl (english translation file `tra
+nslations-basic-dictionary')
+)
+Package translations Info: loading dictionary `translations-basic-dictionary' f
+or `english'. on input line 14.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line 34.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line 34.
+! Missing $ inserted.
+<inserted text> 
+                $
+l.34 \end
+         {tblr}
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+ 
+Here is how much of TeX's memory you used:
+ 10460 strings out of 468442
+ 257529 string characters out of 5449249
+ 631094 words of memory out of 5000000
+ 38870 multiletter control sequences out of 15000+600000
+ 628640 words of font info for 45 fonts, out of 8000000 for 9000
+ 1348 hyphenation exceptions out of 8191
+ 83i,4n,94p,288b,973s stack positions out of 10000i,1000n,20000p,200000b,200000s
+No pages of output.

@@ -1,0 +1,428 @@
+---
+title: "Report_team9"
+output: html_document
+date: "2025-08-23"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# enviroment
+
+```{r}
+library(tidyverse)
+library(skimr)
+library(gt)
+
+#ワーキングディレクトリは常にここ
+#setwd(here("C:\Users\student\Desktop\RABootcamp_2025_BLP"))
+```
+
+# TASK1
+
+```{r}
+main_data <- read.csv("C:/Users/student/Desktop/RABootcamp_2025_BLP/Data/blp_1999_data.csv")
+
+skim(main_data)
+```
+
+```{r}
+var_name <- colnames(main_data)
+var_defi <- c("モデルごとのid","車種ごとのid","製造企業","価格","国内外ダミー","製造国が日本であれば1をとるダミー変数","製造国がヨーロッパであれば1をとるダミー変数","定数項","重量に対する馬力"
+              ,"エアコンが設備されていれば１を取るダミー変数","mpd", "サイズ", "1ガロン当たりのマイル", "ある年前後のダミー変数", "製造年", "市場シェア", "販売台数", "市場シェアの対数","")
+var_unit <-c(
+  "なし（識別用の数値や文字列）",
+  "なし（識別用の数値や文字列）",
+  "なし（カテゴリ変数、例: トヨタ、ホンダなど）",
+  "1000ドル（または万円など、当時の市場価格）",
+  "なし（識別用の数値や文字列）",
+  "なし（識別用の数値や文字列)",
+  "なし（識別用の数値や文字列)",
+  "1",
+  "重量に対する馬力" = "馬力/ポンド",
+  "なし（識別用の数値や文字列)",
+  "mpd" = "マイル/1000ドル",
+  "サイズ" = "立方フィート ",
+  "1ガロン当たりのマイル" = "マイル/ガロン（燃費）",
+  "なし（識別用の数値や文字列)",
+  "西暦（例：1975年）",
+  "割合",
+  "台数（例：12345台）",
+  "単位なし（対数変換）",""
+)
+
+var_list <- data.frame(var_name, var_defi,var_unit)
+var_list
+```
+
+# TASK2
+
+table1　の再現
+
+```{r}
+t1 <- main_data %>% 
+  select(year, quantity, price, domestic, japan, european, hpwt, space, air, mpg, mpd) %>% 
+  group_by(year) %>% 
+  mutate(model_n = n(),
+         quantity_avg = mean(quantity)) %>% 
+  summarise(
+    across(
+    .cols = -quantity,#複数列に対して同じ操作を行う。col:対象,fns:何をするか,names:処理後の変数名
+    .fns = ~ weighted.mean(.x, quantity),
+    .names = "{.col}"
+  )) %>% 
+  ungroup() %>% 
+  select(year, model_n, quantity_avg, price, domestic, japan, european, hpwt, space, air, mpg, mpd) %>% 
+  mutate(year = 1900 + year)
+# 変数名を統一する
+
+t1_all <- main_data %>% 
+  select(year, quantity, price, domestic, japan, european, hpwt, space, air, mpg, mpd) %>% 
+  mutate(model_n = n(),
+         quantity_avg = mean(quantity)) %>% 
+  summarise(
+    across(
+    .cols = -quantity,
+    .fns = ~ weighted.mean(.x, quantity),
+    .names = "{.col}"
+  )) %>% 
+  select(year, model_n, quantity_avg, price, domestic, japan, european, hpwt, space, air, mpg, mpd) 
+
+TABLE1 <- t1 %>% 
+  bind_rows(t1_all) %>% 
+  mutate(year = as.character(year),
+         across(
+           .cols = -c(year, model_n),
+           .fns = ~ round(.x, digits = 3),
+           .names = "{.col}"
+         ))
+TABLE1[21,1] <- "All"
+colnames(TABLE1) <- c("Year", "No. of Models", "Quantity", "Price", "Domestic", "Japan",
+                      "European", "HP/Wt", "Size", "Air", "MPG", "MP$")
+
+# 表作成
+TABLE1_gt <- TABLE1 %>% 
+  gt()
+
+library(here)
+gtsave(TABLE1_gt, here("Workspace_team9","output","TABLE1.pdf"))
+
+```
+
+# TASK3
+
+```{r}
+TABLE2 <- main_data %>%
+  select(price,quantity,hpwt,space,mpd,mpg) %>% 
+  reframe(
+    across(
+           .cols = 1:6,
+           .fns = ~ quantile(.x,c(0,0.25,0.5,0.75,1),type=1),
+           .names = "{.col}"
+         )) %>%  # mpd, mpg　が論文では*10,why?  
+  t()
+
+colnames(TABLE2) <- c("0","25","50","75","100")
+rownames(TABLE2) <- c("Price", "Sales", "HP/Wt", "Size", "MPD", "MPG")
+TABLE2_df <- data.frame(
+  Variable = rownames(TABLE2),
+  TABLE2,
+  row.names = NULL,
+  check.names = FALSE
+)
+
+tab <- tinytable::tt(TABLE2_df)
+
+tab <- tinytable::group_tt(
+  tab,
+  j = list("Percentile" = 2:6)
+)
+
+tab
+
+tinytable::save_tt(tab, here("Workspace_team9","output","TABLE2.pdf"), overwrite =  TRUE)
+```
+
+#TASK4
+
+```{r}
+# 価格×販売数（全体）
+plot_cor_all <- ggplot(data = main_data,
+                    aes(x = log(quantity),y = log(price))) +#対数で調整
+   geom_point()+
+   geom_smooth()+
+   geom_text(aes(x = 0.3,y = 0.3,
+             label = round(cor(quantity,price),digits = 3)))　+ 
+  labs(title = "price VS quantity(all)", x = "quantity(log)", y = "price(log)")
+
+ ggsave(here("Workspace_team9","output","Plot_cor_all.pdf"),plot_cor_all)
+# 時間があればレイアウト調整
+ 
+# 価格×販売数（企業ごと）
+x <- 1:26
+
+for (i in split(x, ceiling(seq_along(x)/6))) {
+  
+  
+  plot_cor <- ggplot(data = main_data %>% 
+                       filter(firm_id %in% i),#６企業ごとにfilter
+                   aes(x = log(quantity),y = log(price))) +
+  geom_point(alpha = 0.5)+　#alpha：透明度
+  geom_smooth()+
+  #geom_text(aes(x = 0.3,y = 0.3,
+            #label = round(cor(quantity,price),digits = 3))) +
+  facet_wrap(~ firm_id)　#企業ごとにプロットを分割してまとめる
+  print(plot_cor)
+  
+  filename <- paste0(
+    here("Workspace_team9", "output", 
+         paste0("Plot_cor_", paste(i, collapse = "_"), ".pdf"))
+  )
+  
+  print(filename)
+  ggsave(filename, plot = plot_cor, width = 8, height = 6)
+  
+}
+
+```
+
+# TASK5
+
+```{r}
+main_data %>% 
+  filter(year=="71") %>% 
+  select(share) %>% 
+  mutate(share_sum= sum(share))
+
+share_data <- main_data %>% 
+  group_by(year) %>% 
+  mutate(share_sum= sum(share),
+         outside = 1 - share_sum,
+         my_logit_depvar = log(share)-log(outside)) %>% 
+  select(model_id, year, share, share_sum, outside, logit_depvar,
+         my_logit_depvar, hpwt, air, mpd, mpg, space, trend, price, const)
+
+library("fixest")
+# ols_intro < 
+# fixest::feols(log_sales ~ log_price + hppw + FuelEfficiency + size, data = data_NIPPYO)
+
+
+ols_t3_1 <- 
+  fixest::feols(logit_depvar ~ const + hpwt + air + mpd  +space  + price,data = share_data)
+print(ols_t3_1)
+
+ols_my_t3_1 <- fixest::feols(my_logit_depvar ~ const + hpwt + air + mpd  +space  + price, data = share_data)
+print(ols_my_t3_1)
+
+#係数が違う
+ols_t3_3 <- fixest::feols(log(price) ~ const + hpwt + air + mpg + trend  +space , data = share_data)
+print(ols_t3_3)
+
+#操作変数作成パート
+iv_data <- main_data %>% 
+  group_by(year, firm_id) %>% 
+  mutate(across(
+    .cols = c(hpwt, air, mpd, space),
+    .fns = ~ sum(.x),
+    .names = "{.col}_firm_iv"
+  )) %>% 
+ungroup()%>% 
+  group_by(year) %>% 
+  mutate(across(
+    .cols = c(hpwt, air, mpd, space),
+    .fns = ~ sum(.x),
+    .names = "{.col}_year_iv"
+  )) %>% 
+ungroup()
+da1 <- iv_data[,20:23] - iv_data[,9:12]
+colnames(da1) <- c('BLP1_hpwt','BLP1_air','BLP1_mpd','BLP1_space')
+da2 <- iv_data[,24:27] - iv_data[,20:23]
+colnames(da2) <- c('BLP2_hpwt','BLP2_air','BLP2_mpd','BLP2_space')
+iv_data <- iv_data %>% 
+  select(-c(20:23)) %>% 
+  bind_cols(da1,da2)
+
+fixest::feols(
+  logit_depvar ~ const + hpwt + air+ mpd  +space | 0 |
+  price ~ BLP1_hpwt  + BLP1_mpd + BLP1_space +
+          BLP2_hpwt + BLP2_mpd + BLP2_space,
+  data = iv_data
+)
+# 必要なパッケージ
+library(dplyr)
+library(fixest)
+library(tibble)
+
+# 回帰結果オブジェクトを一つのリストにまとめる
+models <- list(
+  "OLS_logit_depvar" = ols_t3_1,
+  "OLS_log_price" = ols_t3_3,
+  "IV_logit_depvar" = fixest::feols(
+    logit_depvar ~ const + hpwt + air+ mpd  +space | 0 |
+      price ~ BLP1_hpwt  + BLP1_mpd + BLP1_space +
+               BLP2_hpwt + BLP2_mpd + BLP2_space,
+    data = iv_data
+  )
+)
+
+# モデルごとの係数を抽出し、全ての変数名を集める
+all_vars <- unique(unlist(lapply(models, function(m) names(coef(m)))))
+
+# 各モデルの係数をデータフレームに格納（スラッシュ表記含む）
+coef_df <- tibble(variable = all_vars)
+
+for (model_name in names(models)) {
+  model_coef <- coef(models[[model_name]])
+  coef_col <- sapply(all_vars, function(var) {
+    if (var %in% names(model_coef)) {
+      round(model_coef[var], 4)
+    } else {
+      "NA/--"
+    }
+  })
+  coef_df[[model_name]] <- coef_col
+}
+
+# 結果を表示
+
+TABLE3_gt <- as.data.frame(coef_df) %>% 
+  gt()
+gtsave(TABLE3_gt, here("Workspace_team9","output","TABLE3.pdf"))
+```
+
+
+# TASK6
+
+```{r}
+#操作変数作成パート
+diff_iv <- main_data %>% 
+  group_by(year, firm_id) %>% #①
+  mutate(size = n(),
+         across(
+           .cols = c(hpwt, air, mpd, space),
+           .fns = ~sum(.x),
+           .names = "{.col}_sum"
+         ),
+         across(
+           .cols = c(hpwt, air, mpd, space),
+           .fns = ~sum(.x^2),
+           .names = "{.col}_squ_sum"
+         ),
+         iv_diff1_hpwt = size*hpwt^2 -2*(hpwt * hpwt_sum) + hpwt_squ_sum,
+         iv_diff1_air = size*air^2 -2*(air * air_sum) + air_squ_sum,
+         iv_diff1_mpd = size*mpd^2 -2*(mpd * mpd_sum) + mpd_squ_sum,
+         iv_diff1_space = size*space^2 -2*(space * space_sum) + space_squ_sum) %>% 
+  ungroup() %>% 
+  group_by(year) %>% #②
+  mutate(size_all = n(),
+         across(
+           .cols = c(hpwt, air, mpd, space),
+           .fns = ~sum(.x),
+           .names = "{.col}_all_sum"
+         ),
+         across(
+           .cols = c(hpwt, air, mpd, space),
+           .fns = ~sum(.x^2),
+           .names = "{.col}_all_squ_sum"
+         ),
+         
+         iv_diff2_hpwt = (size_all - size)*hpwt^2 -2*(hpwt * (hpwt_all_sum - hpwt_sum)) + (hpwt_all_squ_sum - hpwt_squ_sum),
+         iv_diff2_air = (size_all - size)*air^2 -2*(air * (air_all_sum - air_sum)) + (air_all_squ_sum - air_squ_sum),
+         iv_diff2_mpd = (size_all - size)*mpd^2 -2*(mpd * (mpd_all_sum - mpd_sum)) + (mpd_all_squ_sum - mpd_squ_sum),
+         iv_diff2_space = (size_all - size)*space^2 -2*(space * (space_all_sum - space_sum)) + (space_all_squ_sum - space_squ_sum)) %>% 
+  ungroup()
+
+result <- fixest::feols(
+  logit_depvar ~ const + hpwt + air+ mpd  +space | 0 |
+  price ~ iv_diff1_hpwt  + iv_diff1_air + iv_diff1_space +
+          iv_diff2_hpwt + iv_diff2_mpd + iv_diff2_space,
+  data = diff_iv
+) #シェアの対数差分を平均効用を用いて回帰→残差が企業の見えない価値
+result
+
+
+# 回帰結果オブジェクトを一つのリストにまとめる
+models <- list(
+  "OLS_logit_depvar" = ols_t3_1,
+  "OLS_log_price" = ols_t3_3,
+  "IV_logit_depvar" = fixest::feols(
+  logit_depvar ~ const + hpwt + air+ mpd  +space | 0 |
+  price ~ iv_diff1_hpwt  + iv_diff1_air + iv_diff1_space +
+          iv_diff2_hpwt + iv_diff2_mpd + iv_diff2_space,
+  data = diff_iv
+)
+)
+
+# モデルごとの係数を抽出し、全ての変数名を集める
+all_vars <- unique(unlist(lapply(models, function(m) names(coef(m)))))
+
+# 各モデルの係数をデータフレームに格納（スラッシュ表記含む）
+coef_df <- tibble(variable = all_vars)
+
+for (model_name in names(models)) {
+  model_coef <- coef(models[[model_name]])
+  coef_col <- sapply(all_vars, function(var) {
+    if (var %in% names(model_coef)) {
+      round(model_coef[var], 4)
+    } else {
+      "NA/--"
+    }
+  })
+  coef_df[[model_name]] <- coef_col
+}
+
+# 結果を表示
+
+TABLE4_gt <- as.data.frame(coef_df) %>% 
+  gt()
+gtsave(TABLE3_gt, here("Workspace_team9","output","TABLE4.pdf"))
+```
+```
+
+# TASK7
+
+```{r}
+
+  
+```
+
+#製品特性
+X <- diff_iv %>%
+  select(const,price,hpwt,air,mpd,space)
+
+result_data = broom::tidy(result)
+estimater = result_data[,2]
+pre_mean_utility <- (as.matrix(X)) %*% (as.matrix(estimater))
+
+#残差を取り出す
+rs <- as.data.frame(residuals(result))
+
+diff_iv <- diff_iv %>%
+  bind_cols(rs)
+
+
+f_share <- function(price_cand, year, carID, dt, estpram){
+  dt_demand <- dt %>%
+    filter(year == 75) %>%
+    mutate(temp_price = ifelse(car_id == carID, price_cand, price),
+           rs = residuals(result))
+
+  X_2 <- dt_demand %>%
+  select(const, temp_price, hpwt, air, mpd, space)
+
+  pre_mean_utility <- (as.matrix(X_2)) %*% (as.matrix(estpram))
+
+  dt_demand <- dt_demand %>%
+    bind_cols(pre_mean_utility) %>%
+    mutate(mean_utility = pre_mean_utility + rs,
+           utility_sum = sum(exp(mean_utility)),
+           demand = exp(mean_utility) / (1 + utility_sum))
+
+  print(dt_demand)
+
+  #return(dt_demand["car_id" == carID]$demand)
+
+}
+
+f_share(100, 1975, 1660, dt = diff_iv, estimater)`
